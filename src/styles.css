@@ -1,0 +1,260 @@
+:root {
+  --paper: #ece5d8;
+  --paper-deep: #e2d9c7;
+  --ink: #1c1a17;
+  --ink-soft: #5d564a;
+  --accent: #c8412b;
+  --line: rgba(28, 26, 23, 0.16);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Layered atmosphere: a soft vignette, a faint vertical gradient and a grain overlay. */
+.stage {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  position: relative;
+  background:
+    radial-gradient(120% 90% at 50% 0%, var(--paper) 35%, var(--paper-deep) 100%);
+  overflow: hidden;
+}
+
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+.frame {
+  position: relative;
+  width: min(680px, 100%);
+  border: 1px solid var(--line);
+  background: rgba(255, 252, 245, 0.32);
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset;
+  animation: rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Crop marks at the corners — a printerly detail. */
+.frame::before,
+.frame::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--accent);
+}
+.frame::before {
+  top: -1px;
+  left: -1px;
+  border-right: none;
+  border-bottom: none;
+}
+.frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-left: none;
+  border-top: none;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  animation: fade 700ms ease 120ms both;
+}
+
+.wordmark {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+}
+
+.rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.meta {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.face {
+  padding: clamp(2rem, 7vw, 3.5rem) 0 clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.phase {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1rem, 3vw, 1.35rem);
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+  animation: fade 700ms ease 200ms both;
+}
+
+.readout {
+  display: flex;
+  align-items: baseline;
+  gap: 0.05em;
+  font-family: 'Fraunces', serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.86;
+  animation: fade 800ms ease 280ms both;
+}
+
+.unit {
+  font-size: clamp(4.5rem, 22vw, 12rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.colon {
+  font-size: clamp(3rem, 14vw, 8rem);
+  font-weight: 300;
+  color: var(--ink-soft);
+  animation: blink 2s steps(1) infinite;
+}
+
+.seconds {
+  display: flex;
+  flex-direction: column;
+  margin-left: clamp(0.75rem, 2.5vw, 1.5rem);
+  align-self: flex-end;
+  padding-bottom: clamp(0.6rem, 2vw, 1.4rem);
+}
+
+.sec-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.meridiem {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 0.35rem;
+}
+
+/* Second hand as a 60-step linear scale rather than a dial. */
+.ticks {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 26px;
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  animation: fade 900ms ease 360ms both;
+}
+
+.tick {
+  flex: 1;
+  height: 7px;
+  background: var(--line);
+  transition: height 220ms ease, background-color 220ms ease;
+}
+
+.tick--past {
+  height: 12px;
+  background: var(--ink-soft);
+}
+
+.tick--now {
+  height: 26px;
+  background: var(--accent);
+}
+
+.dateline {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  animation: fade 700ms ease 440ms both;
+}
+
+.day {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.1rem, 4vw, 1.6rem);
+  font-weight: 500;
+}
+
+.date {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
